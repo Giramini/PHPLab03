@@ -1,0 +1,27 @@
+CREATE DATABASE IF NOT EXISTS foundit CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE foundit;
+CREATE TABLE users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  username VARCHAR(30) NOT NULL UNIQUE,
+  email VARCHAR(150) NOT NULL UNIQUE,
+  full_name VARCHAR(100) NOT NULL,
+  password_hash VARCHAR(255) NOT NULL,
+  role ENUM('admin','user') NOT NULL DEFAULT 'user',
+  avatar VARCHAR(100) NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE items (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NOT NULL,
+  title VARCHAR(120) NOT NULL,
+  description TEXT NOT NULL,
+  category VARCHAR(20) NOT NULL,
+  location VARCHAR(100) NOT NULL,
+  found_date DATE NOT NULL,
+  status ENUM('open','returned') NOT NULL DEFAULT 'open',
+  photo VARCHAR(100) NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES users(id),
+  INDEX (status, found_date)
+);

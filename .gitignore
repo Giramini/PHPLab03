@@ -1,0 +1,4 @@
+lib/config.php
+uploads/*/*
+!uploads/*/.gitkeep
+!uploads/.htaccess
